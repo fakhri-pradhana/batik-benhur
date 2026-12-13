@@ -1,0 +1,67 @@
+export default function KawungPattern({ id = 'bb-kawung-bg' }: { id?: string }) {
+  return (
+    <svg
+      className="absolute inset-0 w-full h-full pointer-events-none select-none"
+      aria-hidden="true"
+    >
+      <defs>
+        <pattern
+          id={id}
+          width="48"
+          height="48"
+          patternUnits="userSpaceOnUse"
+        >
+          {/* Four interlocking kawung petals */}
+          <ellipse
+            cx="24"
+            cy="12"
+            rx="7"
+            ry="11"
+            fill="none"
+            stroke="#C8993E"
+            strokeWidth="1.5"
+            strokeOpacity="0.14"
+          />
+          <ellipse
+            cx="24"
+            cy="36"
+            rx="7"
+            ry="11"
+            fill="none"
+            stroke="#C8993E"
+            strokeWidth="1.5"
+            strokeOpacity="0.14"
+          />
+          <ellipse
+            cx="12"
+            cy="24"
+            rx="11"
+            ry="7"
+            fill="none"
+            stroke="#C8993E"
+            strokeWidth="1.5"
+            strokeOpacity="0.14"
+          />
+          <ellipse
+            cx="36"
+            cy="24"
+            rx="11"
+            ry="7"
+            fill="none"
+            stroke="#C8993E"
+            strokeWidth="1.5"
+            strokeOpacity="0.14"
+          />
+          <circle
+            cx="24"
+            cy="24"
+            r="2"
+            fill="#C8993E"
+            fillOpacity="0.14"
+          />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#${id})`} />
+    </svg>
+  )
+}

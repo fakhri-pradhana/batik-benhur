@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Navy Benhur (tone lebih muda) */
+  --bb-navy-900: #13294B;
+  --bb-navy-800: #1E3F7A;
+  --bb-navy-700: #2B5299;
+  --bb-navy-500: #4F75C4;
+  --bb-navy-300: #A4B9E3;
+  --bb-navy-100: #E3EAF8;
+  --bb-navy-50: #F4F7FC;
+
+  /* Emas Prada */
+  --bb-gold-600: #A87A22;
+  --bb-gold-500: #C8993E;
+  --bb-gold-300: #E3C079;
+  --bb-gold-100: #F6E9C9;
+
+  /* Krem Mori & Soga */
+  --bb-cream-50: #FDFBF5;
+  --bb-cream-100: #F7F1E3;
+  --bb-cream-200: #EADFC6;
+  --bb-soga-700: #6B4423;
+  --bb-soga-500: #8A5A2B;
+  --bb-ink-muted: #4A5878;
+
+  /* Status */
+  --bb-success: #2F7D5B;
+  --bb-warning: #B7791F;
+  --bb-error: #B3392F;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream-50 text-navy-900 font-sans antialiased leading-relaxed;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif font-semibold;
+  }
+  :focus-visible {
+    outline: 3px solid var(--bb-navy-500);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-full bg-gold-500 text-navy-900 font-sans font-semibold text-base border-2 border-transparent transition-colors duration-200 hover:bg-gold-300 disabled:bg-cream-200 disabled:text-ink-muted disabled:cursor-not-allowed;
+  }
+  .btn-navy {
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-full bg-navy-800 text-cream-100 font-sans font-semibold text-base border-2 border-transparent transition-colors duration-200 hover:bg-navy-700 disabled:bg-cream-200 disabled:text-ink-muted disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-full bg-transparent text-navy-800 border-2 border-navy-800 font-sans font-semibold text-base transition-colors duration-200 hover:bg-navy-50 disabled:bg-cream-200 disabled:text-ink-muted disabled:border-transparent disabled:cursor-not-allowed;
+  }
+  .btn-ghost-dark {
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-full bg-transparent text-cream-100 border-2 border-cream-100/45 font-sans font-semibold text-base transition-colors duration-200 hover:border-gold-300 hover:text-gold-300;
+  }
+  .section-container {
+    @apply max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-12;
+  }
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+  .input-field {
+    @apply w-full min-h-[48px] px-4 rounded-[10px] border-[1.5px] border-navy-300 bg-white font-sans text-base text-navy-900 placeholder:text-ink-muted/60 focus:outline-none focus:border-navy-500 focus:ring-[3px] focus:ring-navy-100 transition-colors;
+  }
+  .bb-card {
+    @apply bg-white border border-cream-200 rounded-2xl overflow-hidden transition-shadow duration-200 hover:shadow-bb-md;
+  }
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-[0.04em] font-sans;
+  }
+  .badge-bestseller {
+    @apply badge bg-gold-100 text-soga-700;
+  }
+  .badge-new {
+    @apply badge bg-navy-800 text-gold-300;
+  }
+}

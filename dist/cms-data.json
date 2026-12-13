@@ -1,0 +1,754 @@
+{
+  "schemaVersion": 2,
+  "products": [
+    {
+      "id": "p-1796537954946",
+      "slug": "setelan-celana",
+      "name": "Setelan celana",
+      "category": "setelan-celana",
+      "price": 120000,
+      "images": [
+        "/api/images/img-1796538021301-6ehigu",
+        "/api/images/img-1796538033092-ny1tgq"
+      ],
+      "description": "setelan celana",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "shopeeUrl": "https://shopee.co.id/Batik-Benhur-%E2%80%93-Setelan-Celana-Truntum-Rayon-Busui-Friendly-Resleting-Depan-Tali-Samping-LD-116cm-i.306499344.29842559351?extraParams=%7B%7D&image_ids=id-11134201-81zth-mrfpd7v4464m54",
+      "featured": false,
+      "createdAt": "2026-12-06",
+      "badge": "best-seller"
+    },
+    {
+      "id": "p4",
+      "slug": "gamis-batik-kawung-elegan",
+      "name": "Gamis Batik Kawung Elegan",
+      "category": "gamis",
+      "price": 285000,
+      "images": [
+        "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=600&q=80",
+        "https://images.unsplash.com/photo-1536766820879-059fec98ec0a?w=600&q=80"
+      ],
+      "description": "Gamis batik motif Kawung dengan siluet A-line yang rapi untuk acara semi-formal, kerja, hingga silaturahmi.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        "Navy Emas",
+        "Krem Soga"
+      ],
+      "featured": true,
+      "badge": "best-seller",
+      "createdAt": "2026-10-12"
+    },
+    {
+      "id": "p5",
+      "slug": "gamis-batik-truntum-modern",
+      "name": "Gamis Batik Truntum Modern",
+      "category": "gamis",
+      "price": 310000,
+      "images": [
+        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80"
+      ],
+      "description": "Gamis motif Truntum dengan detail lipit lembut di bagian depan, mudah dipadukan dengan hijab polos.",
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        "Zaitun",
+        "Navy"
+      ],
+      "featured": false,
+      "badge": "new",
+      "createdAt": "2026-11-18"
+    },
+    {
+      "id": "p6",
+      "slug": "gamis-batik-parang-kontemporer",
+      "name": "Gamis Batik Parang Kontemporer",
+      "category": "gamis",
+      "price": 295000,
+      "images": [
+        "https://images.unsplash.com/photo-1536766820879-059fec98ec0a?w=600&q=80"
+      ],
+      "description": "Gamis batik motif parang kontemporer dengan bukaan kancing depan yang praktis dan nyaman dipakai seharian.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        "Arang",
+        "Soga"
+      ],
+      "featured": false,
+      "createdAt": "2026-09-20"
+    },
+    {
+      "id": "p7",
+      "slug": "gamis-batik-ceplok-anggun",
+      "name": "Gamis Batik Ceplok Anggun",
+      "category": "gamis",
+      "price": 275000,
+      "images": [
+        "https://images.unsplash.com/photo-1594938298603-c8148c4b4057?w=600&q=80"
+      ],
+      "description": "Gamis motif ceplok geometris yang memberi kesan rapi dan tenang untuk aktivitas harian maupun pengajian.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        "Marun",
+        "Navy"
+      ],
+      "featured": false,
+      "createdAt": "2026-08-25"
+    },
+    {
+      "id": "p8",
+      "slug": "mukena-batik-kawung-travel",
+      "name": "Mukena Batik Kawung Travel",
+      "category": "mukena",
+      "price": 215000,
+      "images": [
+        "https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80"
+      ],
+      "description": "Mukena batik ringan dengan pouch ringkas yang mudah dibawa bepergian, dilengkapi sentuhan motif Kawung.",
+      "sizes": [
+        "All Size"
+      ],
+      "variants": [
+        "Krem Mori",
+        "Navy"
+      ],
+      "featured": true,
+      "badge": "best-seller",
+      "createdAt": "2026-10-28"
+    },
+    {
+      "id": "p9",
+      "slug": "mukena-batik-sekar-jagad",
+      "name": "Mukena Batik Sekar Jagad",
+      "category": "mukena",
+      "price": 245000,
+      "images": [
+        "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=600&q=80"
+      ],
+      "description": "Mukena dengan aksen motif Sekar Jagad yang halus dan adem, nyaman untuk ibadah di rumah maupun masjid.",
+      "sizes": [
+        "All Size"
+      ],
+      "variants": [
+        "Putih Tulang",
+        "Soga"
+      ],
+      "featured": false,
+      "badge": "new",
+      "createdAt": "2026-11-22"
+    },
+    {
+      "id": "p10",
+      "slug": "daster-batik-lurik-harian",
+      "name": "Daster Batik Lurik Harian",
+      "category": "daster",
+      "price": 89000,
+      "images": [
+        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80"
+      ],
+      "description": "Daster kombinasi batik dan lurik vertikal dengan potongan simpel yang adem untuk aktivitas di rumah.",
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        "Arang",
+        "Cokelat"
+      ],
+      "featured": false,
+      "createdAt": "2026-09-05"
+    },
+    {
+      "id": "p11",
+      "slug": "mukena-batik-sidomukti-eksklusif",
+      "name": "Mukena Batik Sidomukti Gift Set",
+      "category": "mukena",
+      "price": 365000,
+      "images": [
+        "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=600&q=80"
+      ],
+      "description": "Mukena motif Sidomukti dalam kemasan kotak rapi, cocok sebagai hadiah pernikahan, wisuda, atau hari raya.",
+      "sizes": [
+        "All Size"
+      ],
+      "variants": [
+        "Krem Emas"
+      ],
+      "featured": false,
+      "createdAt": "2026-10-05"
+    }
+  ],
+  "portfolio": [
+    {
+      "id": "pp1",
+      "clientName": "PT Nusantara Sejahtera [Demo]",
+      "clientType": "Perusahaan Swasta",
+      "quantity": 150,
+      "motif": "Parang Kombinasi Logo Perusahaan",
+      "colors": [
+        "#3B2921",
+        "#A86446",
+        "#F8F5EF"
+      ],
+      "material": "Katun Prima",
+      "description": "Seragam batik korporat dengan motif parang modifikasi yang menyelipkan elemen logo perusahaan secara halus. Digunakan untuk seluruh karyawan di hari Jumat. Proses desain kolaboratif bersama tim HRD dalam 2 iterasi.",
+      "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80",
+      "tags": [
+        "Korporat",
+        "Parang",
+        "Custom Logo"
+      ]
+    },
+    {
+      "id": "pp2",
+      "clientName": "Dinas Pariwisata Daerah [Demo]",
+      "clientType": "Instansi Pemerintah",
+      "quantity": 300,
+      "motif": "Mega Mendung & Flora Lokal",
+      "colors": [
+        "#2563eb",
+        "#77785B",
+        "#FFFFFF"
+      ],
+      "material": "Wolfis Premium",
+      "description": "Seragam batik untuk aparatur sipil negara pada acara promosi pariwisata. Motif menggabungkan Mega Mendung dengan flora khas daerah setempat sebagai identitas lokal yang kuat dan representatif.",
+      "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80",
+      "tags": [
+        "Pemerintah",
+        "Mega Mendung",
+        "Flora Lokal"
+      ]
+    },
+    {
+      "id": "pp3",
+      "clientName": "SMA Bina Bangsa [Demo]",
+      "clientType": "Institusi Pendidikan",
+      "quantity": 500,
+      "motif": "Kawung Geometris dengan Aksen Sekolah",
+      "colors": [
+        "#1e3a5f",
+        "#F8F5EF",
+        "#A86446"
+      ],
+      "material": "Katun Dobby",
+      "description": "Seragam batik untuk siswa, guru, dan staf administrasi sekolah. Desain kawung geometris kontemporer yang cocok untuk usia remaja hingga dewasa, dengan warna navy biru identitas sekolah.",
+      "image": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80",
+      "tags": [
+        "Pendidikan",
+        "Kawung",
+        "Sekolah"
+      ]
+    },
+    {
+      "id": "pp4",
+      "clientName": "Komunitas Alumni Universitas [Demo]",
+      "clientType": "Komunitas & Organisasi",
+      "quantity": 80,
+      "motif": "Truntum Kontemporer",
+      "colors": [
+        "#56392D",
+        "#F8F5EF",
+        "#77785B"
+      ],
+      "material": "Rayon Premium",
+      "description": "Seragam reuni alumni dengan motif truntum kontemporer yang melambangkan persatuan dan kasih sayang antar anggota komunitas. Potongan modern yang cocok digunakan setelah acara reuni.",
+      "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80",
+      "tags": [
+        "Komunitas",
+        "Truntum",
+        "Alumni"
+      ]
+    },
+    {
+      "id": "pp5",
+      "clientName": "Hotel Boutique Nusantara [Demo]",
+      "clientType": "Perhotelan & Hospitality",
+      "quantity": 120,
+      "motif": "Sidomukti & Sulur Kembang",
+      "colors": [
+        "#8B4513",
+        "#D4AF37",
+        "#F8F5EF"
+      ],
+      "material": "Sutera ATBM",
+      "description": "Seragam batik mewah untuk staf front office dan concierge hotel butik. Menggunakan motif sidomukti dengan detail sulur kembang yang dikerjakan dengan bahan sutra ATBM untuk kesan premium.",
+      "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80",
+      "tags": [
+        "Perhotelan",
+        "Sidomukti",
+        "Premium"
+      ]
+    },
+    {
+      "id": "pp6",
+      "clientName": "Koperasi Wanita Mandiri [Demo]",
+      "clientType": "UMKM & Koperasi",
+      "quantity": 60,
+      "motif": "Ceplok Bunga & Lurik Kombinasi",
+      "colors": [
+        "#A86446",
+        "#F1EBDD",
+        "#3B2921"
+      ],
+      "material": "Katun Prima",
+      "description": "Seragam batik untuk anggota koperasi wanita dengan motif ceplok bunga yang feminin dan cerah. Dikombinasikan dengan lurik vertikal sebagai aksen modern yang tetap merayakan tradisi tekstil lokal.",
+      "image": "https://images.unsplash.com/photo-1573164713988-8665fc963095?w=800&q=80",
+      "tags": [
+        "UMKM",
+        "Ceplok",
+        "Kombinasi"
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "t1",
+      "name": "Sari Dewi",
+      "role": "Ibu Rumah Tangga, Surabaya",
+      "type": "retail",
+      "rating": 5,
+      "text": "Dasternya nyaman banget! Bahannya adem dan motif batiknya cantik sekali. Sudah beli 3 kali dan selalu puas. Pengiriman juga cepat, dikemas dengan rapi.",
+      "avatar": "SD",
+      "isDemo": true
+    },
+    {
+      "id": "t2",
+      "name": "Fitri Handayani",
+      "role": "Guru, Yogyakarta",
+      "type": "retail",
+      "rating": 5,
+      "text": "Gamis batiknya elegan dan ukurannya pas! Saya beli untuk dipakai mengajar dan ternyata dapat banyak pujian dari rekan kerja. Motifnya autentik, bukan sablon biasa.",
+      "avatar": "FH",
+      "isDemo": true
+    },
+    {
+      "id": "t3",
+      "name": "Rahma Aulia",
+      "role": "Mahasiswi, Bandung",
+      "type": "retail",
+      "rating": 4,
+      "text": "Mukenanya ringan banget dan mudah dilipat masuk tas. Cocok untuk perjalanan atau ibadah di luar rumah. Motif batiknya modern, tidak terkesan kuno.",
+      "avatar": "RA",
+      "isDemo": true
+    },
+    {
+      "id": "t4",
+      "name": "Budi Santoso",
+      "role": "Manajer HRD — PT Nusantara Sejahtera [Demo]",
+      "type": "custom",
+      "rating": 5,
+      "text": "Proses konsultasi sangat profesional. Tim Batik Benhur membantu kami merancang motif yang mencerminkan nilai perusahaan. Hasilnya luar biasa — 150 karyawan bangga memakai seragam batik custom ini.",
+      "avatar": "BS",
+      "isDemo": true
+    },
+    {
+      "id": "t5",
+      "name": "Dra. Anita Kusumawardani",
+      "role": "Kepala Bagian Kepegawaian — Instansi Pemerintah [Demo]",
+      "type": "custom",
+      "rating": 5,
+      "text": "Kami memesan 300 potong untuk peringatan hari jadi dinas. Kualitasnya konsisten dari potong pertama hingga terakhir, pengiriman tepat waktu, dan layanannya sangat responsif.",
+      "avatar": "AK",
+      "isDemo": true
+    },
+    {
+      "id": "t6",
+      "name": "Hendra Wijaya",
+      "role": "Ketua Panitia Reuni — Alumni Universitas [Demo]",
+      "type": "custom",
+      "rating": 5,
+      "text": "Untuk acara reuni kami, Batik Benhur berhasil menerjemahkan visi kami menjadi seragam yang cantik. Semua teman angkatan senang dan merasa bersatu saat memakainya bersama.",
+      "avatar": "HW",
+      "isDemo": true
+    }
+  ],
+  "faqs": [
+    {
+      "id": "retail",
+      "label": "Belanja",
+      "items": [
+        {
+          "id": "r1",
+          "question": "Cara membeli",
+          "answer": "Pilih produk, klik Beli di Shopee, lalu selesaikan pembayaran di Shopee."
+        },
+        {
+          "id": "r2",
+          "question": "Ukuran",
+          "answer": "Pilihan ukuran tertera di halaman produk Shopee."
+        },
+        {
+          "id": "r3",
+          "question": "Pembayaran dan pengiriman",
+          "answer": "Mengikuti metode yang tersedia di Shopee."
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "label": "Seragam",
+      "items": [
+        {
+          "id": "c1",
+          "question": "Motif khusus",
+          "answer": "Motif dapat disesuaikan. [KONFIRMASI KEMAMPUAN PRODUKSI]"
+        },
+        {
+          "id": "c2",
+          "question": "Model seragam",
+          "answer": "Pilih di konfigurator, detail akhir dikonfirmasi bersama tim."
+        },
+        {
+          "id": "c3",
+          "question": "Minimum order",
+          "answer": "[ISI MOQ]"
+        },
+        {
+          "id": "c4",
+          "question": "Waktu produksi",
+          "answer": "[ISI ESTIMASI]"
+        },
+        {
+          "id": "c5",
+          "question": "Penawaran harga",
+          "answer": "Kirim spesifikasi dari konfigurator via WhatsApp."
+        }
+      ]
+    }
+  ],
+  "site": {
+    "name": "Batik Benhur",
+    "tagline": "Batik untuk menemani hari. Batik untuk menyatukan identitas.",
+    "description": "Koleksi batik ready-to-wear (Daster, Gamis, Mukena) di Shopee dan layanan seragam batik custom untuk perusahaan, instansi, dan organisasi.",
+    "whatsappNumber": "6282135222260",
+    "email": "benhur.pradhana@gmail.com",
+    "instagram": "https://www.instagram.com/batik.benhur",
+    "shopee": "https://shopee.co.id/batikbenhurpekalongan#product_list",
+    "address": "Jl. Slamet No.39, Bendan, Kec. Pekalongan Bar., Kota Pekalongan, Jawa Tengah 51119",
+    "operationalHours": "Senin–Sabtu, 08.00–17.00 WIB",
+    "whatsappTemplates": {
+      "generalContact": "Halo Batik Benhur, saya ingin mengetahui informasi lebih lanjut mengenai produk dan layanan Batik Benhur.",
+      "uniformConsultation": "Halo Batik Benhur, saya tertarik untuk berkonsultasi mengenai pembuatan seragam batik custom untuk organisasi/perusahaan kami."
+    }
+  },
+  "homePage": {
+    "hero": {
+      "label": "Batik & Seragam Custom",
+      "headlinePrefix1": "Batik untuk",
+      "headlineHighlight1": "Menemani Hari.",
+      "headlinePrefix2": "Batik untuk",
+      "headlineHighlight2": "Menyatukan Identitas.",
+      "subtitle": "Daster, gamis, dan mukena batik yang nyaman dipakai setiap hari. Atau rancang seragam batik untuk tim Anda dan lihat hasilnya sebelum dipesan.",
+      "primaryCtaText": "Belanja di Shopee",
+      "secondaryCtaText": "Rancang Seragam",
+      "trustCues": [
+        "Checkout aman di Shopee",
+        "Daster, Gamis, Mukena",
+        "Seragam sesuai spesifikasi"
+      ],
+      "image": "/api/images/img-1796537418940-99yidc"
+    },
+    "categorySection": {
+      "label": "Koleksi Kami",
+      "title": "Temukan Batik untuk Keseharianmu"
+    },
+    "featuredSection": {
+      "label": "Koleksi Siap Pakai",
+      "title": "Pilihan Favorit",
+      "subtitle": "Lihat detailnya, lalu checkout langsung di Shopee.",
+      "linkText": "Lihat semua koleksi"
+    },
+    "customUniform": {
+      "label": "Seragam Custom",
+      "title": "Identitas yang Dikenakan Bersama",
+      "description": "Pilih model, lengan, kerah, motif, dan warna. Lihat mockup-nya langsung, lalu kirim spesifikasinya ke kami.",
+      "bullets": [
+        "Pria dan wanita",
+        "Lengan pendek, ¾, atau panjang",
+        "Kerah kemeja, Shanghai, atau bulat",
+        "Motif dan warna pilihan"
+      ],
+      "ctaText": "Rancang Seragam Anda",
+      "secondaryCtaText": "Konsultasi via WhatsApp"
+    },
+    "processTimeline": {
+      "label": "Cara Kerja",
+      "title": "Dari Ide Menjadi Seragam",
+      "ctaText": "Mulai Rancang",
+      "steps": [
+        {
+          "no": "01",
+          "title": "Rancang",
+          "desc": "Atur model, motif, dan warna di konfigurator."
+        },
+        {
+          "no": "02",
+          "title": "Konsultasi",
+          "desc": "Kirim spesifikasi via WhatsApp, terima penawaran."
+        },
+        {
+          "no": "03",
+          "title": "Setujui",
+          "desc": "Cek desain dan spesifikasi sebelum produksi."
+        },
+        {
+          "no": "04",
+          "title": "Produksi & kirim",
+          "desc": "Pemeriksaan kualitas, lalu pengiriman ke Anda."
+        }
+      ]
+    },
+    "whyBenhur": {
+      "label": "Mengapa Batik Benhur",
+      "title": "Dibuat dengan Perhatian pada Setiap Kebutuhan",
+      "values": [
+        {
+          "title": "Untuk berbagai kebutuhan",
+          "desc": "Koleksi siap pakai dan seragam custom."
+        },
+        {
+          "title": "Motif dengan karakter",
+          "desc": "Batik yang memberi identitas pada setiap potong."
+        },
+        {
+          "title": "Nyaman dipakai",
+          "desc": "Fungsi dan kenyamanan untuk pemakaian sehari-hari."
+        },
+        {
+          "title": "Dari satu hingga banyak",
+          "desc": "Satu pakaian hingga produksi seragam dalam jumlah besar."
+        }
+      ]
+    },
+    "portfolioSection": {
+      "label": "Portofolio",
+      "title": "Contoh Proyek Seragam Custom",
+      "note": "* Seluruh proyek di bawah merupakan contoh/sampel ilustrasi — bukan klaim klien nyata.",
+      "show": true
+    },
+    "faqSection": {
+      "label": "FAQ",
+      "title": "Pertanyaan yang Sering Diajukan"
+    },
+    "finalCta": {
+      "label": "Mulai Sekarang",
+      "title": "Temukan Batik yang Sesuai Kebutuhan Anda",
+      "description": "Untuk keseharian atau untuk tim, kami siap membantu.",
+      "primaryCtaText": "Belanja di Shopee",
+      "secondaryCtaText": "Rancang Seragam"
+    }
+  },
+  "customUniformPage": {
+    "hero": {
+      "label": "Seragam Custom",
+      "title": "Identitas yang Dikenakan Bersama",
+      "description": "Pilih model, lengan, kerah, motif, dan warna. Lihat hasilnya langsung, lalu kirim spesifikasi ke kami lewat WhatsApp.",
+      "ctaText": "Rancang Seragam Anda"
+    },
+    "configurator": {
+      "title": "Rancang Seragam Timmu",
+      "subtitle": "Pilih model, lengan, kerah, motif, dan warna. Lihat hasilnya langsung, lalu kirim spesifikasi ke kami lewat WhatsApp.",
+      "disclaimer": "Ilustrasi untuk membantu menjelaskan kebutuhan. Spesifikasi akhir dikonfirmasi bersama tim Batik Benhur.",
+      "submitText": "Kirim Spesifikasi via WhatsApp",
+      "resetText": "Atur ulang"
+    },
+    "process": {
+      "label": "Cara Kerja",
+      "title": "Dari Ide Menjadi Seragam",
+      "steps": [
+        {
+          "no": "01",
+          "title": "Rancang",
+          "desc": "Atur model, motif, dan warna di konfigurator."
+        },
+        {
+          "no": "02",
+          "title": "Konsultasi",
+          "desc": "Kirim spesifikasi via WhatsApp, terima penawaran."
+        },
+        {
+          "no": "03",
+          "title": "Setujui",
+          "desc": "Cek desain dan spesifikasi sebelum produksi."
+        },
+        {
+          "no": "04",
+          "title": "Produksi & kirim",
+          "desc": "Pemeriksaan kualitas, lalu pengiriman ke Anda."
+        }
+      ]
+    },
+    "portfolioSection": {
+      "label": "Portofolio",
+      "title": "Contoh Proyek Seragam Custom",
+      "note": "* Seluruh proyek di bawah merupakan contoh/sampel ilustrasi — bukan klaim klien nyata.",
+      "show": true
+    },
+    "inquiryForm": {
+      "label": "Formulir Alternatif",
+      "title": "Konsultasi Seragam Custom",
+      "subtitle": "Jika Anda ingin menuliskan kebutuhan secara langsung, isi formulir di bawah ini. Spesifikasi dari konfigurator akan ikut terlampir otomatis.",
+      "submitText": "Kirim Konsultasi via WhatsApp",
+      "successTitle": "Permintaan Terkirim!",
+      "successMessage": "Detail konsultasi Anda telah disiapkan untuk WhatsApp Batik Benhur. Tim kami akan segera merespons.",
+      "kebutuhanOptions": [
+        "Kemeja",
+        "Gamis",
+        "Daster",
+        "Blus",
+        "Lainnya"
+      ]
+    },
+    "faqSection": {
+      "label": "FAQ",
+      "title": "Pertanyaan Seputar Seragam"
+    }
+  },
+  "masterData": {
+    "categories": [
+      {
+        "id": "daster",
+        "label": "Daster",
+        "description": "Nyaman untuk aktivitas sehari-hari.",
+        "ctaLabel": "Lihat Daster",
+        "image": "https://images.unsplash.com/photo-1610189000182-aeff33d2b6f5?w=800&q=80"
+      },
+      {
+        "id": "gamis",
+        "label": "Gamis",
+        "description": "Anggun untuk berbagai momen.",
+        "ctaLabel": "Lihat Gamis",
+        "image": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=800&q=80"
+      },
+      {
+        "id": "mukena",
+        "label": "Mukena",
+        "description": "Sentuhan batik untuk ibadah.",
+        "ctaLabel": "Lihat Mukena",
+        "image": "https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=800&q=80"
+      },
+      {
+        "id": "setelan-celana",
+        "label": "Setelan celana",
+        "description": "setelan celana",
+        "ctaLabel": "Setelan Celana",
+        "image": "/api/images/img-1796537937508-f6mob9"
+      }
+    ],
+    "badges": [
+      {
+        "id": "best-seller",
+        "label": "Best Seller",
+        "tone": "gold"
+      },
+      {
+        "id": "new",
+        "label": "New Arrival",
+        "tone": "navy"
+      }
+    ],
+    "sizePresets": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "All Size"
+    ],
+    "clientTypes": [
+      "Perusahaan Swasta",
+      "Instansi Pemerintah",
+      "Institusi Pendidikan",
+      "Komunitas & Organisasi",
+      "Perhotelan & Hospitality",
+      "UMKM & Koperasi"
+    ],
+    "uniformColors": [
+      {
+        "id": "navy",
+        "label": "Navy",
+        "hex": "#1E3F7A",
+        "motifStroke": "#E3C079",
+        "accentColor": "#C8993E"
+      },
+      {
+        "id": "soga",
+        "label": "Soga",
+        "hex": "#8A5A2B",
+        "motifStroke": "#F6E9C9",
+        "accentColor": "#F6E9C9"
+      },
+      {
+        "id": "zaitun",
+        "label": "Zaitun",
+        "hex": "#4A5D3F",
+        "motifStroke": "#EADFC6",
+        "accentColor": "#E3C079"
+      },
+      {
+        "id": "marun",
+        "label": "Marun",
+        "hex": "#6B1D2F",
+        "motifStroke": "#F6E9C9",
+        "accentColor": "#E3C079"
+      },
+      {
+        "id": "arang",
+        "label": "Arang",
+        "hex": "#283142",
+        "motifStroke": "#DDE5F5",
+        "accentColor": "#C8993E"
+      },
+      {
+        "id": "krem",
+        "label": "Krem",
+        "hex": "#EADFC6",
+        "motifStroke": "#1E3F7A",
+        "accentColor": "#1E3F7A"
+      }
+    ],
+    "uniformDeadlines": [
+      {
+        "id": "secepatnya",
+        "label": "Secepatnya"
+      },
+      {
+        "id": "1 bulan",
+        "label": "1 bulan"
+      },
+      {
+        "id": "2 bulan",
+        "label": "2 bulan"
+      },
+      {
+        "id": "fleksibel",
+        "label": "Fleksibel"
+      }
+    ]
+  },
+  "updatedAt": "2026-12-13T08:23:46.294Z"
+}
