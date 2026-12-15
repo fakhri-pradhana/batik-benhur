@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { MessageCircle, ChevronDown, CheckCircle, AlertCircle } from 'lucide-react'
 import { useCms } from '@/context/CmsContext'
 import {
@@ -35,6 +35,10 @@ export default function CustomUniformPage() {
   const portfolioProjects = data.portfolio
   const faqData = data.faqs
   const content = data.customUniformPage
+  const institutionLogos = data.institutionLogos.filter((logo) => logo.active && logo.logoUrl)
+  const marqueeRef = useRef<HTMLDivElement>(null)
+  const marqueeCopyRef = useRef<HTMLDivElement>(null)
+  const [logoCycles, setLogoCycles] = useState(1)
 
   const [uniformConfig, setUniformConfig] = useState<UniformConfig>(defaultUniformConfig)
   const [selectedPortfolio, setSelectedPortfolio] = useState<string | null>(null)
@@ -55,6 +59,25 @@ export default function CustomUniformPage() {
   useEffect(() => {
     document.title = `Seragam Batik Custom | ${data.site.name}`
   }, [data.site.name])
+
+  useEffect(() => {
+    const viewport = marqueeRef.current
+    const copy = marqueeCopyRef.current
+    if (!viewport || !copy || institutionLogos.length === 0) return
+
+    const updateCycles = () => {
+      const sequenceWidth = copy.scrollWidth / logoCycles
+      if (!sequenceWidth) return
+      const requiredCycles = Math.ceil(viewport.clientWidth / sequenceWidth) + 1
+      setLogoCycles((current) => current === requiredCycles ? current : requiredCycles)
+    }
+
+    updateCycles()
+    const observer = new ResizeObserver(updateCycles)
+    observer.observe(viewport)
+    observer.observe(copy)
+    return () => observer.disconnect()
+  }, [institutionLogos.length, logoCycles])
 
   const steps = content.process.steps
   const kebutuhanOptions = content.inquiryForm.kebutuhanOptions
@@ -127,7 +150,11 @@ export default function CustomUniformPage() {
   return (
     <>
       {/* 1. Intro Hero */}
-      <section className="bg-navy-800 text-cream-100 bb-on-navy py-16 md:py-24">
+      <section className="hero-interactive bg-navy-800 text-cream-100 bb-on-navy py-16 md:py-24" onPointerMove={(event) => {
+        const rect = event.currentTarget.getBoundingClientRect()
+        event.currentTarget.style.setProperty('--pointer-x', `${event.clientX - rect.left}px`)
+        event.currentTarget.style.setProperty('--pointer-y', `${event.clientY - rect.top}px`)
+      }}>
         <div className="section-container text-center max-w-3xl mx-auto">
           <span className="font-sans bb-eyebrow mb-3 inline-block">{content.hero.label}</span>
           <h1 className="font-serif text-4xl sm:text-5xl text-cream-100 mb-5">
@@ -141,6 +168,29 @@ export default function CustomUniformPage() {
           </a>
         </div>
       </section>
+
+      {institutionLogos.length > 0 && (
+        <section className="bg-white border-y border-cream-200 py-8 md:py-10" aria-label="Instansi yang mempercayai Batik Benhur">
+          <div className="section-container">
+            <p className="text-center font-sans text-[10px] uppercase tracking-[0.22em] text-ink-muted mb-6">
+              Dipercaya berbagai instansi
+            </p>
+            <div ref={marqueeRef} className="institution-marquee overflow-hidden" tabIndex={0} aria-label="Logo instansi; arahkan kursor atau fokus untuk menghentikan animasi">
+              <div className="institution-marquee-track">
+                {[0, 1].map((copy) => (
+                  <div key={copy} ref={copy === 0 ? marqueeCopyRef : undefined} className="institution-marquee-copy" aria-hidden={copy === 1}>
+                    {Array.from({ length: logoCycles }, (_, cycle) => institutionLogos.map((logo) => (
+                      <div key={`${copy}-${cycle}-${logo.id}`} className="institution-logo-item">
+                        <img src={logo.logoUrl} alt={copy === 0 && cycle === 0 ? (logo.altText || logo.name) : ''} loading="lazy" />
+                      </div>
+                    )))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 2. Interactive Configurator */}
       <UniformConfigurator config={uniformConfig} onChangeConfig={setUniformConfig} />
@@ -288,7 +338,7 @@ export default function CustomUniformPage() {
       )}
 
       {/* 5. FAQ */}
-      {customFaq && (
+      {customFaq && customFaq.items.length > 0 && (
         <section className="bg-cream-100 section-padding" aria-label="FAQ Seragam">
           <div className="section-container max-w-2xl mx-auto">
             <div className="text-center mb-8">

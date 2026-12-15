@@ -75,8 +75,7 @@ export const defaultHomePageContent: HomePageContent = {
       'Daster, Gamis, Mukena',
       'Seragam sesuai spesifikasi',
     ],
-    image:
-      'https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=800&q=80',
+    image: '',
   },
   categorySection: {
     label: 'Koleksi Kami',
@@ -153,9 +152,9 @@ export const defaultHomePageContent: HomePageContent = {
   },
   portfolioSection: {
     label: 'Portofolio',
-    title: 'Contoh Proyek Seragam Custom',
-    note: '* Seluruh proyek di bawah merupakan contoh/sampel ilustrasi — bukan klaim klien nyata.',
-    show: true,
+    title: 'Portofolio Seragam Custom',
+    note: '',
+    show: false,
   },
   faqSection: {
     label: 'FAQ',

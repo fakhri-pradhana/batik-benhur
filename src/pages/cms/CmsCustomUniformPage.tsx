@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react'
-import { Save, Check, RotateCcw } from 'lucide-react'
+import { Save, Check, RotateCcw, Plus, Trash2, ArrowUp, ArrowDown } from 'lucide-react'
 import { useCms } from '@/context/CmsContext'
+import ImageUploader from '@/components/cms/ImageUploader'
 import {
   defaultCustomUniformPageContent,
   type CustomUniformPageContent,
 } from '@/data/customUniform'
 
-type TabKey = 'hero' | 'process' | 'form'
+type TabKey = 'hero' | 'process' | 'form' | 'logos'
 
 export default function CmsCustomUniformPage() {
-  const { data, saveCustomUniformPage } = useCms()
+  const { data, saveCustomUniformPage, saveInstitutionLogos } = useCms()
   const [form, setForm] = useState<CustomUniformPageContent>(data.customUniformPage)
+  const [logos, setLogos] = useState(data.institutionLogos)
   const [activeTab, setActiveTab] = useState<TabKey>('hero')
   const [savedToast, setSavedToast] = useState(false)
 
@@ -21,6 +23,8 @@ export default function CmsCustomUniformPage() {
   useEffect(() => {
     setForm(data.customUniformPage)
   }, [data.customUniformPage])
+
+  useEffect(() => setLogos(data.institutionLogos), [data.institutionLogos])
 
   function handleSave(e: React.FormEvent) {
     e.preventDefault()
@@ -41,6 +45,7 @@ export default function CmsCustomUniformPage() {
     { key: 'hero', label: 'Hero & Konfigurator' },
     { key: 'process', label: 'Cara Kerja & Portofolio' },
     { key: 'form', label: 'Formulir & FAQ' },
+    { key: 'logos', label: 'Logo Instansi' },
   ]
 
   return (
@@ -80,6 +85,46 @@ export default function CmsCustomUniformPage() {
       </div>
 
       <form onSubmit={handleSave} className="space-y-6">
+        {activeTab === 'logos' && (
+          <div className="space-y-5">
+            <div className="bb-card p-6 space-y-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h2 className="font-serif text-xl text-navy-900">Logo Instansi</h2>
+                  <p className="font-sans text-sm text-ink-muted mt-1">Logo tampil setelah hero, bergerak otomatis, dan berhenti saat diarahkan atau difokuskan.</p>
+                </div>
+                <button type="button" className="btn-secondary min-h-[40px] px-4 text-xs" onClick={() => setLogos((items) => [...items, { id: `logo-${Date.now()}`, name: '', altText: '', logoUrl: '', active: true }])}>
+                  <Plus size={14} /> Tambah Logo
+                </button>
+              </div>
+              {logos.length === 0 && <p className="text-sm text-ink-muted py-4">Belum ada logo. Tambahkan logo instansi untuk ditampilkan pada halaman.</p>}
+              <div className="space-y-4">
+                {logos.map((logo, index) => (
+                  <div key={logo.id} className="grid grid-cols-1 lg:grid-cols-[1fr_1fr_2fr_auto] items-end gap-3 rounded-xl border border-cream-200 bg-cream-50 p-4">
+                    <label className="font-sans text-xs font-semibold text-navy-900 space-y-1">
+                      <span>Nama Instansi</span>
+                      <input className="input-field" value={logo.name} onChange={(event) => setLogos((items) => items.map((item) => item.id === logo.id ? { ...item, name: event.target.value } : item))} required />
+                    </label>
+                    <label className="font-sans text-xs font-semibold text-navy-900 space-y-1">
+                      <span>Teks alternatif</span>
+                      <input className="input-field" value={logo.altText} onChange={(event) => setLogos((items) => items.map((item) => item.id === logo.id ? { ...item, altText: event.target.value } : item))} placeholder={logo.name || 'Nama instansi'} />
+                    </label>
+                    <ImageUploader label="File / URL Logo" value={logo.logoUrl} onChange={(logoUrl) => setLogos((items) => items.map((item) => item.id === logo.id ? { ...item, logoUrl } : item))} />
+                    <div className="flex items-center gap-1">
+                      <button type="button" aria-label="Pindah ke atas" disabled={index === 0} onClick={() => setLogos((items) => { const copy = [...items]; [copy[index - 1], copy[index]] = [copy[index], copy[index - 1]]; return copy })} className="p-2 text-navy-800 hover:bg-white rounded disabled:opacity-30"><ArrowUp size={15} /></button>
+                      <button type="button" aria-label="Pindah ke bawah" disabled={index === logos.length - 1} onClick={() => setLogos((items) => { const copy = [...items]; [copy[index + 1], copy[index]] = [copy[index], copy[index + 1]]; return copy })} className="p-2 text-navy-800 hover:bg-white rounded disabled:opacity-30"><ArrowDown size={15} /></button>
+                      <button type="button" aria-label="Hapus logo" onClick={() => setLogos((items) => items.filter((item) => item.id !== logo.id))} className="p-2 text-status-error hover:bg-white rounded"><Trash2 size={15} /></button>
+                    </div>
+                    <label className="inline-flex items-center gap-2 font-sans text-xs text-navy-900 lg:col-span-4">
+                      <input type="checkbox" checked={logo.active} onChange={(event) => setLogos((items) => items.map((item) => item.id === logo.id ? { ...item, active: event.target.checked } : item))} /> Tampilkan di halaman
+                    </label>
+                  </div>
+                ))}
+              </div>
+              <button type="button" className="btn-primary" onClick={() => saveInstitutionLogos(logos)}><Save size={15} /> Simpan Logo</button>
+            </div>
+          </div>
+        )}
         {activeTab === 'hero' && (
           <>
             <div className="bb-card p-6 space-y-4">

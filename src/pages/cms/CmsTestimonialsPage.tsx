@@ -12,7 +12,6 @@ function emptyTestimonial(): Testimonial {
     rating: 5,
     text: '',
     avatar: '',
-    isDemo: false,
   }
 }
 
@@ -206,15 +205,6 @@ export default function CmsTestimonialsPage() {
                   className="w-full border border-cream-200 bg-white px-3 py-2 font-sans text-sm text-navy-900"
                 />
               </div>
-
-              <label className="inline-flex items-center gap-2 font-sans text-sm text-navy-900 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={Boolean(editing.isDemo)}
-                  onChange={(e) => setEditing({ ...editing, isDemo: e.target.checked })}
-                />
-                Tandai sebagai data demo/sampel
-              </label>
 
               <div className="flex justify-end gap-3 pt-4 border-t border-cream-200">
                 <button type="button" onClick={() => setEditing(null)} className="btn-secondary">

@@ -22,6 +22,21 @@
   status = 200
 
 [[redirects]]
+  from = "/api/cms-auth"
+  to = "/.netlify/functions/cms-auth"
+  status = 200
+
+[[redirects]]
+  from = "/api/cms-users"
+  to = "/.netlify/functions/cms-users"
+  status = 200
+
+[[redirects]]
+  from = "/api/bootstrap-admin"
+  to = "/.netlify/functions/bootstrap-admin"
+  status = 200
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200

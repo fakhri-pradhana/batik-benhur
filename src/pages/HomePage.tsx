@@ -27,7 +27,12 @@ function HeroSection() {
 
   return (
     <section
-      className="relative overflow-hidden bg-navy-800 text-cream-100 bb-on-navy"
+      className="hero-interactive relative overflow-hidden bg-navy-800 text-cream-100 bb-on-navy"
+      onPointerMove={(event) => {
+        const rect = event.currentTarget.getBoundingClientRect()
+        event.currentTarget.style.setProperty('--pointer-x', `${event.clientX - rect.left}px`)
+        event.currentTarget.style.setProperty('--pointer-y', `${event.clientY - rect.top}px`)
+      }}
       aria-label={`Hero — ${data.site.name}`}
     >
       <KawungPattern id="bb-kawung-hero" />
@@ -35,7 +40,7 @@ function HeroSection() {
       <div className="section-container relative z-10 py-16 lg:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Text */}
-          <div className="lg:col-span-7">
+          <div className={hero.image ? 'lg:col-span-7' : 'lg:col-span-12'}>
             <SectionLabel>{hero.label}</SectionLabel>
             <h1 className="font-serif text-[40px] sm:text-[52px] lg:text-[64px] text-cream-100 leading-[1.12] mb-6">
               {hero.headlinePrefix1}{' '}
@@ -69,17 +74,18 @@ function HeroSection() {
           </div>
 
           {/* 4:5 Editorial photo */}
-          <div className="lg:col-span-5">
+          {hero.image && <div className="lg:col-span-5">
             <div className="relative max-w-md mx-auto lg:max-w-none">
               <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-gold-500/35 shadow-bb-lg bg-navy-900">
                 <img
+                  hidden={!hero.image}
                   src={hero.image}
                   alt="Koleksi Batik Benhur siap pakai dan seragam custom"
                   className="w-full h-full object-cover"
                 />
               </div>
             </div>
-          </div>
+          </div>}
         </div>
       </div>
     </section>
@@ -92,6 +98,7 @@ function ShopByCategorySection() {
   const { data } = useCms()
   const { categorySection } = data.homePage
   const categories = data.masterData.categories
+  if (data.products.length === 0 || categories.length === 0) return null
 
   return (
     <section className="section-padding" aria-label="Kategori produk">
@@ -107,15 +114,15 @@ function ShopByCategorySection() {
             <Link
               key={cat.id}
               to={`/shop/${cat.id}`}
-              className="group relative overflow-hidden aspect-[4/5] rounded-2xl block border border-cream-200 hover:shadow-bb-md transition-shadow"
+              className="group relative overflow-hidden aspect-[4/5] rounded-2xl block border border-cream-200 bg-navy-800 hover:shadow-bb-md transition-shadow"
               aria-label={cat.ctaLabel}
             >
-              <img
+              {cat.image && <img
                 src={cat.image}
                 alt={cat.label}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 loading="lazy"
-              />
+              />}
               <div className="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/25 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-6">
                 <h3 className="font-serif text-[28px] leading-[1.28] text-cream-100 mb-1">
@@ -154,6 +161,8 @@ function FeaturedProductsSection() {
           .filter((p) => p.category === activeCategory)
           .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
   ).slice(0, 4)
+
+  if (data.products.length === 0) return null
 
   return (
     <section className="bg-cream-100 section-padding" aria-label="Pilihan Favorit">
@@ -517,6 +526,7 @@ function FAQSection() {
   const { data } = useCms()
   const faqData = data.faqs
   const [activeTab, setActiveTab] = useState(0)
+  if (!faqData.some((category) => category.items.length > 0)) return null
 
   return (
     <section className="bg-cream-100 section-padding" aria-label="Pertanyaan yang sering diajukan">

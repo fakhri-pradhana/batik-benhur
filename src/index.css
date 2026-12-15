@@ -48,6 +48,76 @@
   }
 }
 
+.hero-interactive::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(227, 192, 121, .13), transparent 72%);
+  transition: opacity 240ms ease;
+}
+.hero-interactive:hover::after { opacity: 1; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:active:not(:disabled), .btn-primary:active, .btn-secondary:active, .btn-ghost-dark:active {
+  transform: scale(.98);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+@keyframes institution-marquee-scroll {
+  to { transform: translateX(-50%); }
+}
+
+.institution-marquee {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+}
+.institution-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: institution-marquee-scroll 36s linear infinite;
+}
+.institution-marquee-copy {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(12px, 1.5vw, 20px);
+  width: max-content;
+  padding-right: clamp(12px, 1.5vw, 20px);
+}
+.institution-marquee:hover .institution-marquee-track,
+.institution-marquee:focus .institution-marquee-track,
+.institution-marquee:focus-within .institution-marquee-track {
+  animation-play-state: paused;
+}
+.institution-logo-item {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: clamp(130px, 18vw, 220px);
+  height: clamp(92px, 11vw, 120px);
+  padding: 12px 22px;
+}
+.institution-logo-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: grayscale(1) contrast(.72);
+  opacity: .58;
+}
+@media (prefers-reduced-motion: reduce) {
+  .institution-marquee-track { animation: none; }
+  .institution-marquee-copy[aria-hidden="true"] { display: none; }
+}
+
 @layer components {
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-full bg-gold-500 text-navy-900 font-sans font-semibold text-base border-2 border-transparent transition-colors duration-200 hover:bg-gold-300 disabled:bg-cream-200 disabled:text-ink-muted disabled:cursor-not-allowed;

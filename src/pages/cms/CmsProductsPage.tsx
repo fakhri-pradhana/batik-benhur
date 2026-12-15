@@ -25,10 +25,10 @@ function emptyProduct(): Product {
     slug: '',
     name: '',
     category: 'daster',
-    price: 120000,
-    images: ['https://images.unsplash.com/photo-1610189000182-aeff33d2b6f5?w=600&q=80'],
+    price: 0,
+    images: [],
     description: '',
-    sizes: ['S', 'M', 'L', 'XL'],
+    sizes: [],
     variants: [],
     shopeeUrl: '',
     featured: false,
@@ -94,7 +94,7 @@ export default function CmsProductsPage() {
     const finalProduct: Product = {
       ...editing,
       slug: editing.slug.trim() || slugify(editing.name) || editing.id,
-      images: images.length > 0 ? images : emptyProduct().images,
+      images,
       sizes: sizes.length > 0 ? sizes : undefined,
       variants: variants.length > 0 ? variants : undefined,
       shopeeUrl: editing.shopeeUrl?.trim() || undefined,
@@ -463,6 +463,36 @@ export default function CmsProductsPage() {
                     }
                   }}
                 />
+                {imagesText.split('\n').map((url) => url.trim()).filter(Boolean).length > 0 ? (
+                  <div>
+                    <p className="font-sans text-[11px] font-semibold text-navy-900 mb-2">
+                      Preview foto produk ({imagesText.split('\n').map((url) => url.trim()).filter(Boolean).length})
+                    </p>
+                    <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
+                      {imagesText.split('\n').map((url) => url.trim()).filter(Boolean).map((url, index) => (
+                        <div key={`${url}-${index}`} className="relative group">
+                          <img
+                            src={url}
+                            alt={`Foto ${editing.name || 'produk'} ${index + 1}`}
+                            className="w-full aspect-square object-cover rounded-lg border border-cream-200 bg-white"
+                            onError={(event) => { event.currentTarget.classList.add('opacity-30') }}
+                          />
+                          <button
+                            type="button"
+                            aria-label={`Hapus foto ${index + 1}`}
+                            onClick={() => setImagesText((previous) => previous.split('\n').map((item) => item.trim()).filter(Boolean).filter((_, itemIndex) => itemIndex !== index).join('\n'))}
+                            className="absolute top-1 right-1 p-1.5 rounded-full bg-white/95 text-status-error shadow opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
+                          >
+                            <Trash2 size={13} />
+                          </button>
+                          {index === 0 && <span className="absolute bottom-1 left-1 rounded bg-navy-900/80 px-1.5 py-0.5 text-[9px] text-white">Utama</span>}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <p className="font-sans text-xs text-amber-800">Belum ada foto. Unggah gambar atau tambahkan URL sebelum menyimpan.</p>
+                )}
                 <div>
                   <label className="block font-sans text-[11px] text-ink-muted mb-1">
                     Daftar URL Gambar (satu per baris)

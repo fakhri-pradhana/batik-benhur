@@ -1,3 +1,10 @@
-git add# Local Netlify folder
+# Local Netlify & environment files
 .netlify
+.env
+.env.*
+!.env.example
+.cms-uploads
+
+# Dependencies & build
 node_modules
+dist

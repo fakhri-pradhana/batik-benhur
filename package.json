@@ -11,7 +11,10 @@
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
+    "@netlify/blobs": "^11.1.13",
+    "@netlify/cache": "^4.2.3",
     "@netlify/database": "^2.0.4",
+    "@netlify/identity": "^2.0.1",
     "@netlify/neon": "^0.1.2",
     "drizzle-orm": "^1.0.0-beta.22",
     "lucide-react": "^0.447.0",

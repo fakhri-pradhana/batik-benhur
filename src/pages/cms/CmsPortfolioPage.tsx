@@ -8,14 +8,14 @@ function emptyPortfolio(): PortfolioProject {
   return {
     id: `pp-${Date.now()}`,
     clientName: '',
-    clientType: 'Perusahaan Swasta',
-    quantity: 100,
+    clientType: '',
+    quantity: 0,
     motif: '',
-    colors: ['#3B2921', '#A86446', '#F8F5EF'],
-    material: 'Katun Prima',
+    colors: [],
+    material: '',
     description: '',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80',
-    tags: ['Korporat'],
+    image: '',
+    tags: [],
   }
 }
 
@@ -77,11 +77,11 @@ export default function CmsPortfolioPage() {
         {data.portfolio.map((proj) => (
           <div key={proj.id} className="bg-cream-50 border border-cream-200 flex flex-col">
             <div className="aspect-[4/3] bg-cream-100 overflow-hidden">
-              <img
+              {proj.image && <img
                 src={proj.image}
                 alt={proj.clientName}
                 className="w-full h-full object-cover"
-              />
+              />}
             </div>
             <div className="p-4 flex-1 flex flex-col">
               <p className="font-sans text-xs text-soga-500 uppercase tracking-wider mb-1">

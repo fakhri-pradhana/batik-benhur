@@ -181,8 +181,7 @@ export default function CmsMasterDataPage() {
                     label: '',
                     description: '',
                     ctaLabel: '',
-                    image:
-                      'https://images.unsplash.com/photo-1610189000182-aeff33d2b6f5?w=800&q=80',
+                    image: '',
                   },
                 })
               }
@@ -196,7 +195,7 @@ export default function CmsMasterDataPage() {
             {form.categories.map((cat) => (
               <div key={cat.id} className="bb-card flex flex-col">
                 <div className="aspect-[4/3] bg-cream-100 overflow-hidden">
-                  <img src={cat.image} alt={cat.label} className="w-full h-full object-cover" />
+                  {cat.image && <img src={cat.image} alt={cat.label} className="w-full h-full object-cover" />}
                 </div>
                 <div className="p-4 flex-1 flex flex-col">
                   <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-soga-500">

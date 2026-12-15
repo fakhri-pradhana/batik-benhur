@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import {
   LayoutDashboard,
@@ -16,14 +16,12 @@ import {
   Menu,
   X,
   Lock,
+  KeyRound,
   CheckCircle2,
   Loader2,
 } from 'lucide-react'
 import { useCms } from '@/context/CmsContext'
-
-const AUTH_KEY = 'batik_benhur_cms_auth'
-const DEMO_EMAIL = 'admin@batikbenhur.com'
-const DEMO_PASS = 'batikbenhur2026'
+import { acceptInvite, getUser, login, logout, onAuthChange, requestPasswordRecovery, updateUser, type User } from '@netlify/identity'
 
 const navItems = [
   { to: '/cms', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -36,20 +34,70 @@ const navItems = [
   { to: '/cms/testimonials', label: 'Testimoni', icon: MessageSquareQuote },
   { to: '/cms/faq', label: 'FAQ', icon: HelpCircle },
   { to: '/cms/settings', label: 'Pengaturan Situs', icon: Settings },
+  { to: '/cms/users', label: 'Manajemen User', icon: Lock, superAdminOnly: true },
 ]
 
-function CmsLoginGate({ onLogin }: { onLogin: () => void }) {
-  const [email, setEmail] = useState(DEMO_EMAIL)
-  const [password, setPassword] = useState(DEMO_PASS)
+function CmsLoginGate({ onLogin, inviteToken, recoveryMode, onRecoveryComplete }: {
+  onLogin: (user: User, mode: 'identity' | 'credentials') => void
+  inviteToken: string | null
+  recoveryMode: boolean
+  onRecoveryComplete: () => void
+}) {
+  const [loginMode, setLoginMode] = useState<'identity' | 'credentials'>('identity')
+  const [email, setEmail] = useState('pradhana.fakhri@gmail.com')
+  const [password, setPassword] = useState('')
+  const [newPassword, setNewPassword] = useState('')
   const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (email.trim() === DEMO_EMAIL && password === DEMO_PASS) {
-      sessionStorage.setItem(AUTH_KEY, '1')
-      onLogin()
-    } else {
-      setError('Email atau password tidak sesuai.')
+    setBusy(true)
+    setError('')
+    try {
+      if (recoveryMode || inviteToken) {
+        if (newPassword.length < 12) throw new Error('Gunakan password minimal 12 karakter.')
+        const user = inviteToken ? await acceptInvite(inviteToken, newPassword) : await updateUser({ password: newPassword })
+        onRecoveryComplete()
+        onLogin(user, 'identity')
+      } else {
+        if (loginMode === 'identity') {
+          const user = await login(email.trim(), password)
+          onLogin(user, 'identity')
+        } else {
+          const response = await fetch('/api/cms-auth', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password }),
+          })
+          const result = await response.json() as { user?: User; error?: string }
+          if (!response.ok || !result.user) throw new Error(result.error || 'Autentikasi gagal.')
+          onLogin(result.user, 'credentials')
+        }
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Autentikasi gagal.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function bootstrapSuperAdmin() {
+    setBusy(true)
+    setError('')
+    try {
+      const response = await fetch('/api/bootstrap-admin', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: 'pradhana.fakhri@gmail.com' }),
+      })
+      const result = await response.json() as { error?: string }
+      if (!response.ok) throw new Error(result.error || 'Gagal menyiapkan akun.')
+      await requestPasswordRecovery('pradhana.fakhri@gmail.com')
+      setError('Link pengaturan password dikirim ke email pradhana.fakhri@gmail.com. Cek inbox/spam.')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal menyiapkan akun super admin.')
+    } finally {
+      setBusy(false)
     }
   }
 
@@ -67,6 +115,11 @@ function CmsLoginGate({ onLogin }: { onLogin: () => void }) {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          {!recoveryMode && !inviteToken && <>
+          <div className="grid grid-cols-2 gap-2 rounded-lg bg-cream-100 p-1">
+            <button type="button" onClick={() => { setLoginMode('identity'); setEmail('pradhana.fakhri@gmail.com'); setError('') }} className={`rounded-md px-3 py-2 font-sans text-xs transition-colors ${loginMode === 'identity' ? 'bg-white text-navy-900 shadow-sm' : 'text-ink-muted hover:text-navy-900'}`}>Netlify Identity</button>
+            <button type="button" onClick={() => { setLoginMode('credentials'); setEmail('admin@batikbenhur.com'); setError('') }} className={`rounded-md px-3 py-2 font-sans text-xs transition-colors ${loginMode === 'credentials' ? 'bg-white text-navy-900 shadow-sm' : 'text-ink-muted hover:text-navy-900'}`}>Email &amp; password</button>
+          </div>
           <div>
             <label className="block font-sans text-xs font-medium text-ink-muted mb-1.5">
               Email Admin
@@ -98,6 +151,11 @@ function CmsLoginGate({ onLogin }: { onLogin: () => void }) {
               required
             />
           </div>
+          </>}
+          {(recoveryMode || inviteToken) && <div>
+            <label className="block font-sans text-xs font-medium text-ink-muted mb-1.5">Password Baru (minimal 12 karakter)</label>
+            <input type="password" minLength={12} required value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className="w-full border border-cream-200 bg-white px-3.5 py-2.5" />
+          </div>}
 
           {error && (
             <p className="font-sans text-xs text-status-error bg-red-50 border border-status-error px-3 py-2">
@@ -105,17 +163,26 @@ function CmsLoginGate({ onLogin }: { onLogin: () => void }) {
             </p>
           )}
 
-          <button type="submit" className="btn-primary w-full flex items-center justify-center gap-2">
+          <button type="submit" disabled={busy} className="btn-primary w-full flex items-center justify-center gap-2">
             <Lock size={15} />
-            Masuk ke CMS
+            {busy ? 'Memproses…' : (recoveryMode || inviteToken ? 'Simpan Password' : 'Masuk ke CMS')}
           </button>
         </form>
 
+        {!recoveryMode && !inviteToken && <div className="mt-4 space-y-3">
+          {loginMode === 'identity' && <button type="button" disabled={busy} onClick={async () => {
+            setBusy(true)
+            setError('')
+            try { await requestPasswordRecovery(email.trim()); setError('Link reset password dikirim. Periksa email dan folder spam.') }
+            catch (err) { setError(err instanceof Error ? err.message : 'Gagal mengirim link reset password.') }
+            finally { setBusy(false) }
+          }} className="w-full text-center font-sans text-xs text-navy-800 hover:underline">Lupa password?</button>}
+          {loginMode === 'identity' && <button type="button" disabled={busy} onClick={bootstrapSuperAdmin} className="w-full border border-cream-200 px-3 py-2.5 font-sans text-xs text-soga-700 hover:bg-cream-100 disabled:opacity-50">
+            <KeyRound size={13} className="inline mr-1" /> Siapkan akun super admin pertama
+          </button>}
+        </div>}
         <div className="mt-5 pt-4 border-t border-cream-200 text-center">
-          <p className="font-sans text-xs text-ink-muted">
-            Demo: <code className="text-ink-muted">{DEMO_EMAIL}</code> /{' '}
-            <code className="text-ink-muted">{DEMO_PASS}</code>
-          </p>
+          <p className="font-sans text-xs text-ink-muted">{loginMode === 'identity' ? 'Login memakai akun Netlify Identity.' : 'Login memakai credential server yang dikonfigurasi di environment.'}</p>
           <a
             href="/"
             className="inline-flex items-center gap-1 font-sans text-xs text-soga-500 hover:underline mt-2"
@@ -129,17 +196,57 @@ function CmsLoginGate({ onLogin }: { onLogin: () => void }) {
 }
 
 export default function CmsLayout({ children }: { children?: ReactNode }) {
-  const [authed, setAuthed] = useState(() => sessionStorage.getItem(AUTH_KEY) === '1')
+  const [user, setUser] = useState<User | null>(null)
+  const [authMode, setAuthMode] = useState<'identity' | 'credentials' | null>(null)
+  const [authLoading, setAuthLoading] = useState(true)
+  const [recoveryMode, setRecoveryMode] = useState(() => new URLSearchParams(window.location.search).get('identity') === 'recovery')
+  const [inviteToken, setInviteToken] = useState<string | null>(() => new URLSearchParams(window.location.search).get('identity') === 'invite' ? new URLSearchParams(window.location.search).get('token') : null)
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const { data, isSaving, lastSavedAt } = useCms()
 
-  if (!authed) {
-    return <CmsLoginGate onLogin={() => setAuthed(true)} />
-  }
+  useEffect(() => {
+    let alive = true
+    const unsubscribe = onAuthChange((event, authUser) => {
+      if (!alive) return
+      if (authUser) {
+        setUser(authUser)
+        setAuthMode('identity')
+      }
+      if (event === 'recovery') setRecoveryMode(true)
+    })
+    void (async () => {
+      try {
+        const identityUser = await getUser()
+        if (identityUser) {
+          if (alive) { setUser(identityUser); setAuthMode('identity') }
+        } else {
+          const response = await fetch('/api/cms-auth', { cache: 'no-store' })
+          if (response.ok) {
+            const result = await response.json() as { user: User; authMode: 'credentials' }
+            if (alive) { setUser(result.user); setAuthMode(result.authMode) }
+          }
+        }
+      } catch {
+        if (alive) { setUser(null); setAuthMode(null) }
+      } finally { if (alive) setAuthLoading(false) }
+    })()
+    return () => { alive = false; unsubscribe() }
+  }, [])
+
+  if (authLoading) return <div className="min-h-screen flex items-center justify-center text-sm text-ink-muted">Memeriksa sesi…</div>
+  const acceptLogin = (authenticatedUser: User, mode: 'identity' | 'credentials') => { setUser(authenticatedUser); setAuthMode(mode) }
+  if (recoveryMode || inviteToken) return <CmsLoginGate onLogin={acceptLogin} inviteToken={inviteToken} recoveryMode={recoveryMode} onRecoveryComplete={() => { setRecoveryMode(false); setInviteToken(null); window.history.replaceState({}, '', '/cms') }} />
+  if (!user) return <CmsLoginGate onLogin={acceptLogin} inviteToken={null} recoveryMode={false} onRecoveryComplete={() => undefined} />
+  const roles = user.roles || []
+  const hasCmsAccess = roles.includes('cms-admin') || roles.includes('super-admin')
+  if (!hasCmsAccess) return <div className="min-h-screen flex flex-col items-center justify-center gap-4 text-center p-6"><p>Akun ini belum memiliki akses CMS.</p><button onClick={() => void logout().then(() => { setUser(null); setAuthMode(null) })} className="btn-secondary">Keluar</button></div>
 
   function handleLogout() {
-    sessionStorage.removeItem(AUTH_KEY)
-    setAuthed(false)
+    if (authMode === 'credentials') {
+      void fetch('/api/cms-auth', { method: 'DELETE' }).finally(() => { setUser(null); setAuthMode(null) })
+    } else {
+      void logout().then(() => { setUser(null); setAuthMode(null) })
+    }
   }
 
   const formattedSaved = new Date(lastSavedAt).toLocaleTimeString('id-ID', {
@@ -187,7 +294,7 @@ export default function CmsLayout({ children }: { children?: ReactNode }) {
         </div>
 
         <nav className="flex-1 py-5 px-3 space-y-1">
-          {navItems.map((item) => (
+          {navItems.filter((item) => !item.superAdminOnly || roles.includes('super-admin')).map((item) => (
             <NavLink
               key={item.to}
               to={item.to}

@@ -28,10 +28,7 @@ export default function AboutPage() {
 
       <section className="section-padding">
         <div className="section-container">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div>
-              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="Proses pembuatan batik" className="w-full aspect-[4/5] object-cover" loading="lazy" />
-            </div>
+          <div className="grid grid-cols-1 gap-12 items-center max-w-3xl mx-auto">
             <div>
               <span className="font-sans text-xs font-semibold uppercase tracking-widest text-soga-500 mb-3 inline-block">Cerita Kami</span>
               <h2 className="font-serif text-3xl text-navy-900 mb-5">Dari Kriya Tradisi, untuk Kehidupan Modern</h2>

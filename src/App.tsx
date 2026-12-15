@@ -1,8 +1,56 @@
-import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { CmsProvider } from '@/context/CmsContext'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { lazy, Suspense } from 'react'
+import { useCms } from '@/context/CmsContext'
+import { Toast } from '@/components/Toast'
+import { handleAuthCallback } from '@netlify/identity'
+import { useEffect } from 'react'
+
+function CmsNotifications() {
+  const { notification, dismissNotification } = useCms()
+  if (!notification) return null
+  return (
+    <Toast
+      message={notification.message}
+      kind={notification.kind}
+      onDismiss={dismissNotification}
+    />
+  )
+}
+
+function CmsDataGate({ children }: { children: React.ReactNode }) {
+  const { isDataLoading, dataLoadError, reloadFromDatabase } = useCms()
+  const location = useLocation()
+  if (isDataLoading) return <PageLoader />
+  if (dataLoadError && !location.pathname.startsWith('/cms')) return (
+    <div className="min-h-screen bg-cream-50 flex items-center justify-center p-6 text-center">
+      <div className="max-w-md"><h1 className="font-serif text-2xl text-navy-900 mb-2">Konten belum tersedia</h1><p className="text-sm text-ink-muted mb-5">{dataLoadError}</p><button className="btn-primary" onClick={() => void reloadFromDatabase()}>Coba Lagi</button></div>
+    </div>
+  )
+  return <>{children}</>
+}
+
+function IdentityCallbackHandler() {
+  const navigate = useNavigate()
+  const location = useLocation()
+  useEffect(() => {
+    let active = true
+    void handleAuthCallback().then((result) => {
+      if (!active || !result) return
+      if (result.type === 'invite' && result.token) {
+        navigate(`/cms?identity=invite&token=${encodeURIComponent(result.token)}`, { replace: true })
+      } else if (result.type === 'recovery') {
+        navigate('/cms?identity=recovery', { replace: true })
+      } else if (result.user) {
+        navigate('/cms', { replace: true })
+      }
+    }).catch(() => undefined)
+    return () => { active = false }
+  }, [location.key, navigate])
+  return null
+}
 
 const HomePage = lazy(() => import('@/pages/HomePage'))
 const ShopPage = lazy(() => import('@/pages/ShopPage'))
@@ -22,6 +70,7 @@ const CmsPortfolioPage = lazy(() => import('@/pages/cms/CmsPortfolioPage'))
 const CmsTestimonialsPage = lazy(() => import('@/pages/cms/CmsTestimonialsPage'))
 const CmsFaqPage = lazy(() => import('@/pages/cms/CmsFaqPage'))
 const CmsSettingsPage = lazy(() => import('@/pages/cms/CmsSettingsPage'))
+const CmsUsersPage = lazy(() => import('@/pages/cms/CmsUsersPage'))
 
 function PageLoader() {
   return (
@@ -63,8 +112,11 @@ export default function App() {
   return (
     <BrowserRouter>
       <CmsProvider>
-        <Suspense fallback={<PageLoader />}>
-          <Routes>
+        <IdentityCallbackHandler />
+        <CmsNotifications />
+        <CmsDataGate>
+          <Suspense fallback={<PageLoader />}>
+            <Routes>
             {/* CMS routes at /cms */}
             <Route path="/cms" element={<CmsLayout />}>
               <Route index element={<CmsDashboardPage />} />
@@ -77,6 +129,7 @@ export default function App() {
               <Route path="testimonials" element={<CmsTestimonialsPage />} />
               <Route path="faq" element={<CmsFaqPage />} />
               <Route path="settings" element={<CmsSettingsPage />} />
+              <Route path="users" element={<CmsUsersPage />} />
             </Route>
 
             {/* Storefront routes */}
@@ -90,8 +143,9 @@ export default function App() {
               <Route path="/contact" element={<ContactPage />} />
               <Route path="*" element={<NotFound />} />
             </Route>
-          </Routes>
-        </Suspense>
+            </Routes>
+          </Suspense>
+        </CmsDataGate>
       </CmsProvider>
     </BrowserRouter>
   )

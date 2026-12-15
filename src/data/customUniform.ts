@@ -83,9 +83,9 @@ export const defaultCustomUniformPageContent: CustomUniformPageContent = {
   },
   portfolioSection: {
     label: 'Portofolio',
-    title: 'Contoh Proyek Seragam Custom',
-    note: '* Seluruh proyek di bawah merupakan contoh/sampel ilustrasi — bukan klaim klien nyata.',
-    show: true,
+    title: 'Portofolio Seragam Custom',
+    note: '',
+    show: false,
   },
   inquiryForm: {
     label: 'Formulir Alternatif',
